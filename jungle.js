@@ -13,22 +13,24 @@ var gc=mkc(256,512),g=gc.getContext('2d'),gr=g.createLinearGradient(0,0,0,512);
 gr.addColorStop(0,'#bfe08a');gr.addColorStop(0.22,'#5fae56');gr.addColorStop(0.6,'#236b3c');gr.addColorStop(1,'#0b3a28');
 g.fillStyle=gr;g.fillRect(0,0,256,512);
 var rg=g.createRadialGradient(190,30,5,190,30,240);rg.addColorStop(0,'rgba(255,248,200,0.9)');rg.addColorStop(1,'rgba(255,248,200,0)');g.fillStyle=rg;g.fillRect(0,0,256,512);
-var back=new T.Mesh(new T.PlaneGeometry(visW*4,visH*3),new T.MeshBasicMaterial({map:new T.CanvasTexture(gc),fog:false}));back.position.z=-60;scene.add(back);
+var skyMats=[];
+var back=new T.Mesh(new T.PlaneGeometry(visW*4,visH*3),new T.MeshBasicMaterial({map:new T.CanvasTexture(gc),fog:false}));back.position.z=-60;scene.add(back);skyMats.push(back.material);
 function canopy(cols,blur,n,smin,smax,trunkCol,z,alpha){
  var c=mkc(512,1024),g=c.getContext('2d'),i;g.filter='blur('+blur+'px)';
  for(i=0;i<9;i++){g.fillStyle=trunkCol;g.fillRect(R(0,512),0,R(16,46),1024);}
  for(i=0;i<n;i++){g.fillStyle=cols[(Math.random()*cols.length)|0];g.beginPath();g.ellipse(R(0,512),R(0,1024),R(smin,smax),R(smin*0.6,smax*0.8),R(0,3),0,7);g.fill();}
- var m=new T.Mesh(new T.PlaneGeometry(visW*3.4,visH*2.4),new T.MeshBasicMaterial({map:new T.CanvasTexture(c),transparent:true,opacity:alpha,fog:false,depthWrite:false}));m.position.z=z;scene.add(m);}
+ var m=new T.Mesh(new T.PlaneGeometry(visW*3.4,visH*2.4),new T.MeshBasicMaterial({map:new T.CanvasTexture(c),transparent:true,opacity:alpha,fog:false,depthWrite:false}));m.position.z=z;scene.add(m);skyMats.push(m.material);}
 canopy(['#1d5a46','#256a50','#2d7a58'],14,70,40,110,'#174a3a',-50,0.9);
 canopy(['#1f6a3a','#2a8044','#3a9a4a','#1a5a34'],8,90,30,90,'#2a3a24',-34,0.85);
 
 /* лучи света, дымка, пылинки */
-for(i=0;i<5;i++){var ray=new T.Mesh(new T.PlaneGeometry(visW*0.12,visH*1.8),new T.MeshBasicMaterial({color:0xfff6c0,transparent:true,opacity:0.09,blending:T.AdditiveBlending,depthWrite:false,fog:false}));
- ray.position.set(-hw*0.4+i*hw*0.4,0,-12);ray.rotation.z=-0.35;scene.add(ray);}
+var rays=[];for(i=0;i<5;i++){var ray=new T.Mesh(new T.PlaneGeometry(visW*0.12,visH*1.8),new T.MeshBasicMaterial({color:0xfff6c0,transparent:true,opacity:0.09,blending:T.AdditiveBlending,depthWrite:false,fog:false}));
+ ray.position.set(-hw*0.4+i*hw*0.4,0,-12);ray.rotation.z=-0.35;scene.add(ray);rays.push(ray);}
 var mc=mkc(128,128),mg=mc.getContext('2d'),mr=mg.createRadialGradient(64,64,0,64,64,64);mr.addColorStop(0,'rgba(220,255,220,0.55)');mr.addColorStop(1,'rgba(220,255,220,0)');mg.fillStyle=mr;mg.fillRect(0,0,128,128);
 var mistTex=new T.CanvasTexture(mc);
+var mists=[];
 [[-hw*0.4,-hh*0.55,-9],[hw*0.5,hh*0.1,-14],[0,-hh*0.9,-6],[-hw*0.2,hh*0.5,-18]].forEach(function(p){
- var m=new T.Mesh(new T.PlaneGeometry(visW*0.9,visH*0.35),new T.MeshBasicMaterial({map:mistTex,transparent:true,opacity:0.22,depthWrite:false,fog:false}));m.position.set(p[0],p[1],p[2]);scene.add(m);});
+ var m=new T.Mesh(new T.PlaneGeometry(visW*0.9,visH*0.35),new T.MeshBasicMaterial({map:mistTex,transparent:true,opacity:0.22,depthWrite:false,fog:false}));m.position.set(p[0],p[1],p[2]);scene.add(m);mists.push(m);});
 var DN=90,dp=new Float32Array(DN*3),dg=new T.BufferGeometry();
 for(i=0;i<DN;i++){dp[i*3]=R(-hw,hw);dp[i*3+1]=R(-hh,hh);dp[i*3+2]=R(-8,2);}
 dg.setAttribute('position',new T.BufferAttribute(dp,3));
@@ -178,7 +180,22 @@ for(i=0;i<3;i++){var gp=new T.Group(),wl,wr,tri=new T.Shape();tri.moveTo(0,0);tr
  gp.add(wl);gp.add(wr);gp.scale.setScalar(visW*0.03);gp.position.z=2.5;scene.add(gp);bf.push({g:gp,l:wl,r:wr,p:i*2.1});}
 
 var lastT=0;
-return {cluster:cluster,
+
+/* ночь: звёзды, луна, тёмное небо */
+var stars=new T.Points((function(){var gs=new T.BufferGeometry(),sp=new Float32Array(160*3),k;for(k=0;k<160;k++){sp[k*3]=R(-visW*1.2,visW*1.2);sp[k*3+1]=R(-hh*0.2,hh*1.3);sp[k*3+2]=-55;}gs.setAttribute('position',new T.BufferAttribute(sp,3));return gs;})(),new T.PointsMaterial({size:visW*0.012,color:0xffffff,transparent:true,opacity:0,depthWrite:false,fog:false}));
+stars.frustumCulled=false;scene.add(stars);
+var moon=new T.Group(),mh=new T.Sprite(new T.SpriteMaterial({map:mistTex,color:0xcfe0ff,transparent:true,opacity:0,blending:T.AdditiveBlending,depthWrite:false,fog:false}));
+mh.scale.set(visH*0.3,visH*0.3,1);moon.add(mh);
+var mc2=new T.Mesh(new T.CircleGeometry(visH*0.035,24),new T.MeshBasicMaterial({color:0xf4f7ff,transparent:true,opacity:0,fog:false}));moon.add(mc2);
+moon.position.set(hw*0.55,hh*0.72,-54);scene.add(moon);
+var cDaySky=new T.Color(0xffffff),cNightSky=new T.Color(0x2b3a6a);
+function setDay(f){
+ var c=cNightSky.clone().lerp(cDaySky,f);skyMats.forEach(function(m){m.color.copy(c);});
+ rays.forEach(function(r){r.material.opacity=0.09*f;});
+ mists.forEach(function(m){m.material.color.setHex(0xffffff).lerp(new T.Color(0x6f86c8),1-f);m.material.opacity=0.22*(0.6+0.4*f);});
+ dust.material.color.setHex(0xfff3b0).lerp(new T.Color(0xcfff80),1-f);dust.material.opacity=0.45+0.35*(1-f);
+ stars.material.opacity=Math.max(0,1-f*1.6);mh.material.opacity=Math.max(0,0.7*(1-f*1.3));mc2.material.opacity=Math.max(0,1-f*1.3);}
+return {cluster:cluster,setDay:setDay,
  setHelper:function(id,on){if(pets[id])pets[id].on=on;},
  pulse:function(id){if(pets[id])pets[id].pulse=1;},
  busy:function(id){return !!(pets[id]&&pets[id].act);},
