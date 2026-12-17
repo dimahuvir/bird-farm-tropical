@@ -59,6 +59,15 @@ html,body{margin:0;height:100%;background:var(--night);color:var(--egg);font-fam
 #help{left:6px}#cog{right:6px}
 .sv{width:1.15em;height:1.15em;vertical-align:-0.22em;display:inline-block}
 .ic .sv{width:34px;height:34px}
+.sq{position:absolute;top:46px;width:46px;height:46px;z-index:5;border-radius:12px;border:2px solid #F2A33A;background:linear-gradient(#1f5242,#10312a);padding:3px;box-shadow:0 3px 0 #06201a}
+#coll{left:6px}#whl{right:6px}
+.sq .sv{width:100%;height:100%}
+.sq .badge{top:-7px;right:-6px}
+.sq.glow{animation:glowp 1.2s infinite alternate}
+@keyframes glowp{from{box-shadow:0 0 4px #F2A33A}to{box-shadow:0 0 14px #ffd98a}}
+.wheelbox{position:relative;width:250px;height:250px;margin:14px auto 8px}
+.wheelbox .ptr{position:absolute;left:50%;top:-8px;margin-left:-12px;width:0;height:0;border-left:12px solid transparent;border-right:12px solid transparent;border-top:24px solid #e24b4a;z-index:2;filter:drop-shadow(0 2px 2px rgba(0,0,0,.5))}
+#wheelImg{width:100%;height:100%}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-bottom:8px}
 .cl{position:relative;text-align:center;background:#12352d;border:1px solid rgba(246,231,193,.18);border-radius:10px;padding:5px 0 4px;font-size:11px}
 .cl b{display:block;font-size:11px;opacity:.8}.cl span{display:block;font-size:17px;line-height:1.3}.cl small{display:block;font-size:10px;font-weight:700}
@@ -103,7 +112,7 @@ html,body{margin:0;height:100%;background:var(--night);color:var(--egg);font-fam
     <div class="stat" id="gems">💎 0</div>
     <button id="sell"></button>
   </div>
-  <div id="stage"><div id="vig"></div><div id="names"></div><div id="panel"></div><button id="help">❓</button><button id="cog">⚙️</button></div>
+  <div id="stage"><div id="vig"></div><div id="names"></div><div id="panel"></div><button id="help">❓</button><button id="cog">⚙️</button><button id="coll" class="sq"></button><button id="whl" class="sq"></button></div>
   <div id="nav">
     <button class="on" data-t="farm">Ферма<b class="badge" id="bg_farm"></b></button>
     <button data-t="birds">Птицы<b class="badge" id="bg_birds"></b></button>
@@ -156,6 +165,7 @@ ICO.barn=sv48('<path d="M5 22L24 8l19 14v20H5z" fill="#c94a3a" stroke="#7a2a20" 
 ICO.orders=sv48('<rect x="10" y="7" width="28" height="36" rx="3" fill="#f4ead0" stroke="#8a6a3a" stroke-width="1.5"/><rect x="17" y="4" width="14" height="7" rx="2" fill="#9aa3a8" stroke="#5a6468" stroke-width="1.2"/><ellipse cx="16" cy="19" rx="2.4" ry="3" fill="#f6e7c1" stroke="#b89a5a" stroke-width=".8"/><ellipse cx="16" cy="27" rx="2.4" ry="3" fill="#f2c23a" stroke="#b8860b" stroke-width=".8"/><path d="M22 19h12M22 27h12M22 35h8" stroke="#8a6a3a" stroke-width="1.6" stroke-linecap="round"/><circle cx="36" cy="37" r="8" fill="#4fbf6a" stroke="#2a7a3f" stroke-width="1.3"/><path d="M32 37l3 3 5-6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>');
 ICO.swap=sv48('<circle cx="12" cy="25" r="8" fill="#f2b632" stroke="#b57a14" stroke-width="1.4"/><circle cx="12" cy="25" r="5" fill="none" stroke="#ffe08a" stroke-width="1.1"/><path d="M12 21l1.2 2.5 2.7.4-2 1.8.5 2.7-2.4-1.3-2.4 1.3.5-2.7-2-1.8 2.7-.4z" fill="#fff0b8"/><path d="M36 38L27 26l3.5-6h11l3.5 6z" fill="#6fe3ee" stroke="#2a9aa8" stroke-width="1.2"/><path d="M27 26h18M33 20l-2 6 5 12M39 20l2 6-5 12" fill="none" stroke="#c9fbff" stroke-width=".9"/><path d="M16 11h13" stroke="#2a7a3f" stroke-width="3" stroke-linecap="round"/><path d="M28 6l7 5-7 5z" fill="#4fbf6a" stroke="#2a7a3f" stroke-width="1.2" stroke-linejoin="round"/><path d="M32 41H19" stroke="#2a7a3f" stroke-width="3" stroke-linecap="round"/><path d="M20 36l-7 5 7 5z" fill="#4fbf6a" stroke="#2a7a3f" stroke-width="1.2" stroke-linejoin="round"/>');
 ICO.book=sv48('<path d="M4 12q10-3 20 2v26q-10-4-20-2z" fill="#f4ead0" stroke="#8a6a3a" stroke-width="1.4"/><path d="M44 12q-10-3-20 2v26q10-4 20-2z" fill="#fff6dc" stroke="#8a6a3a" stroke-width="1.4"/><path d="M24 14v26" stroke="#8a6a3a" stroke-width="1.4"/><ellipse cx="14" cy="26" rx="4.4" ry="5.6" fill="#f2c23a" stroke="#b8860b" stroke-width="1"/><path d="M34 19l2.2 4.5 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7z" fill="#e24b4a" stroke="#a02a2a" stroke-width=".8"/><path d="M20 38l4-4 4 4v8l-4-3-4 3z" fill="#c2437b"/>');
+ICO.dragon=sv48('<path d="M8 24H38" stroke="#1f7ae0" stroke-width="3.5" stroke-linecap="round"/><circle cx="40" cy="24" r="4" fill="#2a8a50"/><circle cx="42" cy="22" r="1.4" fill="#fff"/><ellipse cx="22" cy="14" rx="10" ry="4" fill="#cfe8ff" stroke="#7aa8d8" opacity=".85" transform="rotate(-15 22 14)"/><ellipse cx="22" cy="34" rx="10" ry="4" fill="#cfe8ff" stroke="#7aa8d8" opacity=".85" transform="rotate(15 22 34)"/><ellipse cx="30" cy="15" rx="8" ry="3.4" fill="#cfe8ff" stroke="#7aa8d8" opacity=".85" transform="rotate(-8 30 15)"/><ellipse cx="30" cy="33" rx="8" ry="3.4" fill="#cfe8ff" stroke="#7aa8d8" opacity=".85" transform="rotate(8 30 33)"/>');
 function emo(str){return String(str).replace(/🪙/g,ICO.coin).replace(/🥚/g,ICO.egg).replace(/💎/g,ICO.gem).replace(/🪹/g,ICO.nest).replace(/💰/g,ICO.sell);}
 function tierIco(i){return [ICO.egg,ICO.eggG,ICO.eggR,ICO.eggC][i];}
 function hx6(n){return '#'+('000000'+n.toString(16)).slice(-6);}
@@ -163,6 +173,45 @@ function birdIco(i){
  var c=BIRD_COLORS[i],b=hx6(c.body),w=hx6(c.wing),k=hx6(c.beak),bl=hx6(c.belly);
  return '<svg class="sv" viewBox="0 0 32 32"><path d="M3 22L10 18 9 25z" fill="'+w+'"/><ellipse cx="15" cy="19" rx="9" ry="7" fill="'+b+'"/><ellipse cx="17" cy="21" rx="6" ry="4.2" fill="'+bl+'"/><path d="M8 18Q14 10 20 18 14 22 8 18z" fill="'+w+'"/><circle cx="21" cy="12" r="5.5" fill="'+b+'"/><path d="M25.5 11L31 13 25.5 15z" fill="'+k+'"/><circle cx="22.5" cy="11" r="1.5" fill="#fff"/><circle cx="23" cy="11" r=".8" fill="#222"/><path d="M12 25v3M16 25v3" stroke="#6b5a40" stroke-width="1.2"/></svg>';}
 
+var CUST=[
+ {n:'Повар Гриша',skin:'#f0c8a0',hat:'chef',shirt:'#ffffff',line:'Нужны яйца для омлета!'},
+ {n:'Фермер Степан',skin:'#e8b890',hat:'straw',shirt:'#4a8a3a',line:'Хочу накормить семью.'},
+ {n:'Туристка Алиса',skin:'#f6d2b0',hat:'cap',shirt:'#e24b6a',line:'Беру с собой в поход!'},
+ {n:'Профессор Вера',skin:'#f0c8a0',hat:'glasses',shirt:'#6a5acd',line:'Нужно для опыта в лаборатории.'},
+ {n:'Капитан Борис',skin:'#d8a878',hat:'pirate',shirt:'#2a3a6a',line:'Запасаюсь в плавание!'},
+ {n:'Бабушка Маша',skin:'#f4d4b4',hat:'kerchief',shirt:'#c2437b',line:'Испеку пирожки.'},
+ {n:'Художник Лёва',skin:'#e8b890',hat:'beret',shirt:'#e8863a',line:'Хочу краски из скорлупы.'},
+ {n:'Принцесса Лия',skin:'#f8dcc0',hat:'crown',shirt:'#c75ce0',line:'К королевскому столу!'}];
+function custIco(k){
+ var c=CUST[k],h='',e='';
+ switch(c.hat){
+  case 'chef':h='<ellipse cx="24" cy="10" rx="9" ry="6" fill="#fff" stroke="#bbb"/><rect x="16" y="12" width="16" height="6" fill="#fff" stroke="#bbb"/>';break;
+  case 'straw':h='<ellipse cx="24" cy="15" rx="17" ry="4" fill="#e8c860" stroke="#a88a2a"/><path d="M13 15Q24 4 35 15Z" fill="#f2d880" stroke="#a88a2a"/>';break;
+  case 'cap':h='<path d="M11 17Q24 3 37 17Z" fill="#e24b6a"/><rect x="30" y="15" width="10" height="3" rx="1.5" fill="#b02a4a"/>';break;
+  case 'glasses':h='<path d="M10 16Q24 2 38 16" fill="#5a3a1a"/>';e='<circle cx="19" cy="25" r="4.4" fill="none" stroke="#333" stroke-width="1.3"/><circle cx="29" cy="25" r="4.4" fill="none" stroke="#333" stroke-width="1.3"/><path d="M23.4 25h1.2" stroke="#333"/>';break;
+  case 'pirate':h='<path d="M8 16Q24 -2 40 16Q24 12 8 16Z" fill="#222"/><circle cx="24" cy="8" r="2" fill="#fff"/>';e='<path d="M20 30Q24 33 28 30" stroke="#5a3a1a" stroke-width="3" fill="none"/>';break;
+  case 'kerchief':h='<path d="M10 20Q24 0 38 20Q24 12 10 20Z" fill="#c2437b"/>';break;
+  case 'beret':h='<ellipse cx="22" cy="12" rx="13" ry="5" fill="#e8863a" transform="rotate(-10 22 12)"/><circle cx="26" cy="7" r="1.6" fill="#e8863a"/>';break;
+  default:h='<path d="M12 14L16 6L20 12L24 4L28 12L32 6L36 14Z" fill="#f2c23a" stroke="#b8860b"/>';}
+ return sv48('<path d="M8 47Q8 36 24 36Q40 36 40 47Z" fill="'+c.shirt+'"/><circle cx="24" cy="25" r="13" fill="'+c.skin+'" stroke="#8a6a3a" stroke-width="1.3"/><circle cx="19" cy="25" r="1.8" fill="#222"/><circle cx="29" cy="25" r="1.8" fill="#222"/><path d="M19 31Q24 35 29 31" fill="none" stroke="#7a3a2a" stroke-width="1.6" stroke-linecap="round"/>'+e+h);}
+function fmtTime(sec){sec=Math.max(0,Math.round(sec));var m=Math.floor(sec/60),r=sec%60;return m+':'+(r<10?'0':'')+r;}
+var CHEST=[{b:'#9a6a35',t:'#6a4a20',l:'#d8c27a'},{b:'#8a8f99',t:'#5a6068',l:'#e8e8e8'},{b:'#c47a3a',t:'#8a4a1a',l:'#ffd98a'},{b:'#cfd6de',t:'#8a94a0',l:'#ffffff'},{b:'#f2c23a',t:'#b8860b',l:'#fff6c8'},{b:'#3fbf7a',t:'#1f7a4a',l:'#d8fff0'},{b:'#e24b6a',t:'#9a1f3a',l:'#ffd0da'},{b:'#9fe9f0',t:'#2a9aa8',l:'#ffffff'},{b:'url(#chg)',t:'#7a3a9a',l:'#fff6c8'}];
+function chestIco(lv){
+ var c=CHEST[Math.min(lv,CHEST.length-1)],x='';
+ if(lv>=3)x+='<path d="M7 6l1 2.2 2.2 1-2.2 1L7 12.4 6 10.2 3.8 9.2 6 8.2z" fill="#fff6c8"/>';
+ if(lv>=5)x+='<path d="M41 4l.9 2 2 .9-2 .9L41 9.8l-.9-2-2-.9 2-.9z" fill="#fff6c8"/>';
+ if(lv>=6)x+='<circle cx="24" cy="25" r="22" fill="none" stroke="'+c.l+'" stroke-width="1.4" opacity=".45"/>';
+ return sv48((lv>=8?'<defs><linearGradient id="chg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6b6b"/><stop offset=".35" stop-color="#ffd93d"/><stop offset=".65" stop-color="#6bcb77"/><stop offset="1" stop-color="#4d96ff"/></linearGradient></defs>':'')
+  +'<ellipse cx="24" cy="44" rx="17" ry="3" fill="rgba(0,0,0,.28)"/><path d="M6 22V40Q6 43 9 43H39Q42 43 42 40V22Z" fill="'+c.b+'" stroke="'+c.t+'" stroke-width="1.6"/><path d="M6 22Q6 8 24 8Q42 8 42 22Z" fill="'+c.b+'" stroke="'+c.t+'" stroke-width="1.6"/><path d="M6 22H42" stroke="'+c.t+'" stroke-width="2"/><path d="M15 9.5V43M33 9.5V43" stroke="'+c.t+'" stroke-width="2.2" opacity=".75"/><rect x="20" y="19" width="8" height="10" rx="1.8" fill="'+c.l+'" stroke="'+c.t+'" stroke-width="1.2"/><circle cx="24" cy="24" r="1.5" fill="'+c.t+'"/>'+x);}
+var WHEEL=[{t:'💰×1',col:'#f2b632'},{t:'💰×2',col:'#e8863a'},{t:'🥚×12',col:'#6fbf6a'},{t:'⚡×2',col:'#4aa3ff'},{t:'💰×6',col:'#c75ce0'},{t:'🚀×2',col:'#e24b4a'},{t:'💎×2',col:'#4cc3d0'},{t:'🍀×2',col:'#8fcf4a'}];
+function wheelPaths(r,text){
+ var h='',i;
+ for(i=0;i<8;i++){var a0=(i*45-90)*Math.PI/180,a1=((i+1)*45-90)*Math.PI/180,am=(a0+a1)/2;
+  h+='<path d="M0 0L'+(Math.cos(a0)*r).toFixed(1)+' '+(Math.sin(a0)*r).toFixed(1)+'A'+r+' '+r+' 0 0 1 '+(Math.cos(a1)*r).toFixed(1)+' '+(Math.sin(a1)*r).toFixed(1)+'Z" fill="'+WHEEL[i].col+'" stroke="#fff6dc" stroke-width="'+(text?2:1)+'"/>';
+  if(text){var tx=Math.cos(am)*r*0.68,ty=Math.sin(am)*r*0.68;h+='<text x="'+tx.toFixed(1)+'" y="'+ty.toFixed(1)+'" font-size="15" font-weight="800" fill="#2a1a08" text-anchor="middle" dominant-baseline="middle" transform="rotate('+(i*45+22.5)+' '+tx.toFixed(1)+' '+ty.toFixed(1)+')">'+WHEEL[i].t+'</text>';}}
+ return h;}
+function wheelSvg(){return '<svg viewBox="-110 -110 220 220" width="100%" height="100%"><circle r="106" fill="#6a4a20" stroke="#3a2a10" stroke-width="4"/>'+wheelPaths(98,true)+'<circle r="14" fill="#f6e7c1" stroke="#6a4a20" stroke-width="3"/><circle r="5" fill="#c2437b"/></svg>';}
+function wheelMini(){return '<svg class="sv" viewBox="-26 -26 52 52"><circle r="25" fill="#6a4a20" stroke="#3a2a10" stroke-width="1.5"/>'+wheelPaths(22,false)+'<circle r="4" fill="#f6e7c1"/><path d="M-3 -25L3 -25L0 -18Z" fill="#e24b4a"/></svg>';}
 /* ---------- сцена ---------- */
 var stage=document.getElementById('stage'),W=stage.clientWidth,H=stage.clientHeight;
 var scene=new T.Scene();scene.background=new T.Color(0x3f8f50);
@@ -179,8 +228,8 @@ var visH=2*dist*tanH,visW=visH*aspect,cellW=visW/3,cellH=visH/2,hw=visW/2,hh=vis
 var EGGZ=6,ke=(dist-EGGZ)/dist; /* яйца спереди всех листьев; ke компенсирует перспективу */
 var jungle=buildJungle(scene,visW,visH);
 /* день и ночь */
-var dayF=1,cDB=new T.Color(0x3f8f50),cNB=new T.Color(0x0b1c30),cDF=new T.Color(0x5aa56a),cNF=new T.Color(0x102a40),cDH=new T.Color(0xdff5dc),cNH=new T.Color(0x7f93c8),cDG=new T.Color(0x2a4a30),cNG=new T.Color(0x0a1a20),cDK=new T.Color(0xfff0cc),cNK=new T.Color(0x9fb4ff);
-function todTarget(){var m=st.tod||'auto';if(m==='day')return 1;if(m==='night')return 0;var d=new Date(),h=d.getHours()+d.getMinutes()/60,sh=Math.sin((h-6)/12*Math.PI),x=Math.max(0,Math.min(1,(sh+0.15)/0.4));return x*x*(3-2*x);}
+var CYC=600,dayF=1,cDB=new T.Color(0x3f8f50),cNB=new T.Color(0x0b1c30),cDF=new T.Color(0x5aa56a),cNF=new T.Color(0x102a40),cDH=new T.Color(0xdff5dc),cNH=new T.Color(0x7f93c8),cDG=new T.Color(0x2a4a30),cNG=new T.Color(0x0a1a20),cDK=new T.Color(0xfff0cc),cNK=new T.Color(0x9fb4ff);
+function todTarget(){var m=st.tod||'auto';if(m==='day')return 1;if(m==='night')return 0;var sh=Math.sin((Date.now()/1000/CYC)%1*2*Math.PI),x=Math.max(0,Math.min(1,(sh+0.15)/0.4));return x*x*(3-2*x);}
 function applyTod(dt){
  var tg=todTarget();dayF=dt>=1?tg:dayF+(tg-dayF)*Math.min(1,dt*0.8);var f=dayF*(1-0.35*rainF);
  scene.background.copy(cNB).lerp(cDB,f);scene.fog.color.copy(cNF).lerp(cDF,f);
@@ -195,7 +244,7 @@ rainMesh.frustumCulled=false;rainMesh.visible=false;scene.add(rainMesh);
 function updRain(dt){
  var tg;
  if(st.wx==='rain')tg=1;else if(st.wx==='clear')tg=0;
- else{rainT-=dt;if(!rainOn&&rainT<=0){rainOn=true;rainLeft=R(40,90);}if(rainOn){rainLeft-=dt;if(rainLeft<=0){rainOn=false;rainT=R(200,500);}}tg=rainOn?1:0;}
+ else{rainT-=dt;if(!rainOn&&rainT<=0){rainOn=true;rainLeft=R(30,60);}if(rainOn){rainLeft-=dt;if(rainLeft<=0){rainOn=false;rainT=R(300,700);}}tg=rainOn?1:0;}
  rainF+=(tg-rainF)*Math.min(1,dt*0.5);
  rainMesh.visible=rainF>0.02;if(!rainMesh.visible)return;
  rainMat.opacity=0.55*rainF;
@@ -371,10 +420,16 @@ var TYPES=[{name:'Обычное',xp:1,glow:0xffe8a0,hex:0xffe8a0,col:'#7bd88f'}
  {name:'Кристальное',xp:50,glow:0x7FE5E5,hex:0x7FE5E5,col:'#F2A33A'}];
 var SL=[{lvl:1,price:0},{lvl:1,price:0},{lvl:3,price:300},{lvl:7,price:2000},{lvl:12,price:15000},{lvl:20,price:150000}];
 var HELPERS=[
- {id:'monkey',lvl:5,ico:'🐒',name:'Обезьяна',every:6,mul:1,desc:'Каждые 6 с прыгает и забирает готовое яйцо'},
- {id:'frog',lvl:9,ico:'🐸',name:'Лягушка',every:9,mul:1.5,desc:'Каждые 9 с запрыгивает за яйцом: +50% монет'},
- {id:'sloth',lvl:13,ico:'🦥',name:'Ленивец',every:15,mul:2,desc:'Ползёт за самым дорогим яйцом: ×2 монет. Доход без тебя 90%'},
- {id:'snake',lvl:18,ico:'🐍',name:'Змея',every:12,mul:1.5,desc:'Каждые 12 с ползёт за яйцом: ×1.5 монет'}];
+ {id:'butterfly',lvl:2,ico:'🦋',name:'Бабочка',every:14,mul:1,desc:'Порхает к яйцу и забирает готовое яйцо раз в 14 с'},
+ {id:'dragonfly',lvl:3,ico:ICO.dragon,name:'Стрекоза',every:12,mul:1,desc:'Стремительно подлетает и забирает яйцо раз в 12 с'},
+ {id:'frog',lvl:4,ico:'🐸',name:'Лягушка',every:10,mul:1.3,desc:'Прыгает и ловит яйцо языком раз в 10 с. 30% шанс лишнего яйца'},
+ {id:'monkey',lvl:5,ico:'🐒',name:'Обезьяна',every:8,mul:1.3,desc:'Прыгает дугой и уносит яйцо раз в 8 с. 30% шанс лишнего яйца'},
+ {id:'squirrel',lvl:6,ico:'🐿️',name:'Летяга',every:11,mul:1.4,desc:'Планирует к яйцу с раскинутыми лапами. 40% шанс лишнего яйца'},
+ {id:'chameleon',lvl:7,ico:'🦎',name:'Хамелеон',every:9,mul:1.5,desc:'Ловит яйцо длинным языком издалека. 50% шанс лишнего яйца'},
+ {id:'lemur',lvl:8,ico:'🐵',name:'Лемур',every:8,mul:1.6,desc:'Ловко скачет за яйцом раз в 8 с. 60% шанс лишнего яйца'},
+ {id:'sloth',lvl:9,ico:'🦥',name:'Ленивец',every:15,mul:2,desc:'Ползёт по лиане за самым дорогим яйцом: яйца ×2. Доход без тебя 90%'},
+ {id:'snake',lvl:10,ico:'🐍',name:'Змея',every:12,mul:1.8,desc:'Скользит к яйцу и уносит в пасти. 80% шанс лишнего яйца'},
+ {id:'bat',lvl:11,ico:'🦇',name:'Летучая мышь',every:10,mul:2,desc:'Слетает с ветки и забирает яйцо: яйца ×2'}];
 var DECOR=[
  {id:'wreath',ico:'🌺',name:'Цветочные венки',price:200,bonus:0.05},
  {id:'lamps',ico:'🏮',name:'Бамбуковые лампы',price:800,bonus:0.08},
@@ -398,18 +453,19 @@ var QUESTS=[
  {id:'pets',need:20,txt:'Погладить птиц',rw:{c:80}},
  {id:'rare',need:3,txt:'Собрать золотые и редкие яйца',rw:{g:1}}];
 var REAL=[
+ {ico:'👑',name:'Аксессуары для птиц',desc:'Короны, очки, цветы и другие украшения (в платной версии)'},
  {ico:'💎',name:'Горсть золотых яиц',desc:'50 💎'},{ico:'💎',name:'Мешок золотых яиц',desc:'300 💎'},{ico:'💎',name:'Сундук золотых яиц',desc:'1000 💎'},
  {ico:'🚫',name:'Без рекламы',desc:'Убрать рекламу навсегда'},{ico:'🌟',name:'Птичий клуб',desc:'Подписка: +20% к доходу, ежедневный подарок, особая птица'}];
 
 /* ---------- состояние и сохранение ---------- */
 var SAVE_KEY='birdfarm_v3';
 function freshState(){
- var s={eggs:0,coins:0,xp:0,level:1,gems:0,birds:[],own:[],upg:[],slots:[3,4,-1,-1,-1,-1],nsl:2,decor:{},acc:'',accOwn:{},daily:{last:'',streak:0},q:{day:'',p:{eggs:0,pets:0,rare:0},cl:[false,false,false]},x2:0,spd:0,xp2:0,barn:0,grain:20,autoW:false,autoF:false,snd:{m:true,s:true},tod:'auto',wx:'auto',seenH:{},tut:{intro:false,sold:false,pet:false,up:false},mkt:{m:[1,1,1,1],d:[0,0,0,0]},orders:[],inv:[],cnt:[],cntCl:[]};
+ var s={eggs:0,coins:0,xp:0,level:1,gems:0,birds:[],own:[],upg:[],slots:[3,4,-1,-1,-1,-1],nsl:2,decor:{},acc:'',accOwn:{},daily:{last:'',streak:0},q:{day:'',p:{eggs:0,pets:0,rare:0},cl:[false,false,false]},x2:0,spd:0,xp2:0,barn:0,nextOrder:0,chest:0,wheel:{last:''},autoW:false,autoF:false,snd:{m:true,s:true},tod:'auto',wx:'auto',seenH:{},tut:{intro:false,sold:false,pet:false,up:false},mkt:{m:[1,1,1,1],d:[0,0,0,0]},orders:[],inv:[],cnt:[],cntCl:[]};
  for(var i=0;i<NB;i++){s.birds.push({prog:0,ready:false,mood:0,food:1,water:1});s.own.push(BD[i].price===0);s.upg.push(0);s.inv.push(0);s.cnt.push(0);s.cntCl.push(0);}
  return s;}
 var st=freshState(),fresh=true;
 var savedAt=Date.now();
-try{var raw=localStorage.getItem(SAVE_KEY);if(raw){var o=JSON.parse(raw);if(o&&o.birds&&o.birds.length===NB){var d=freshState();for(var k in d)if(o[k]===undefined)o[k]=d[k];st=o;savedAt=o.savedAt||Date.now();fresh=false;st.birds.forEach(function(b){b.reserved=false;if(b.food===undefined)b.food=1;if(b.water===undefined)b.water=1;});}}}catch(e){}
+try{var raw=localStorage.getItem(SAVE_KEY);if(raw){var o=JSON.parse(raw);if(o&&o.birds&&o.birds.length===NB){var d=freshState();for(var k in d)if(o[k]===undefined)o[k]=d[k];o.acc='';st=o;savedAt=o.savedAt||Date.now();fresh=false;st.birds.forEach(function(b){b.reserved=false;if(b.food===undefined)b.food=1;if(b.water===undefined)b.water=1;});}}}catch(e){}
 ensureOrders();
 function dayKey(d){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
 function checkDay(){var k=dayKey(new Date());if(st.q.day!==k){st.q={day:k,p:{eggs:0,pets:0,rare:0},cl:[false,false,false]};}}
@@ -506,7 +562,7 @@ function hud(){
  document.getElementById('xpfill').style.width=Math.min(100,st.xp/need()*100)+'%';
  document.getElementById('eggs').innerHTML=emo('🥚 '+total()+'/'+cap()+(total()>=cap()?'!':''));updSell();
  document.getElementById('coins').innerHTML=emo('🪙 '+fmt(st.coins)+(Date.now()<st.x2?'×2':''));
- document.getElementById('gems').innerHTML=emo('💎 '+st.gems);applyAudio();updBadges();
+ document.getElementById('gems').innerHTML=emo('💎 '+st.gems);applyAudio();updBadges();updColl();
  updSlots();syncHelpers();if(panelName!=='farm')renderPanel();}
 function syncHelpers(){HELPERS.forEach(function(h){jungle.setHelper(h.id,st.level>=h.lvl);});}
 function levelUp(){
@@ -576,26 +632,31 @@ names.addEventListener('click',function(e){var b=e.target.closest('.pill');if(!b
 function needy(b){return b.food<0.25||b.water<0.25;}
 function careFactor(b){var m=Math.min(b.food,b.water);if(m<=0.001)return 0;if(m<0.2)return 0.3;if(m<0.5)return 0.65;return m>=0.8?1.1:1;}
 function careCount(){var n=0;st.slots.forEach(function(idx,s){if(idx<0||s>=st.nsl)return;var b=st.birds[idx];if(b.food<0.35||b.water<0.35)n++;});return n;}
+function careCost(idx,kind){var v=val(idx),per=period(idx);return kind==='water'?Math.max(2,Math.round(v*300/per*0.04)):Math.max(3,Math.round(v*360/per*0.08));}
 function careTap(s,kind,px,py){
- var idx=st.slots[s];if(idx<0)return;var b=st.birds[idx],o=objs[s],bp=(kind==='water'?o.care.w:o.care.f).grp.position;
+ var idx=st.slots[s];if(idx<0)return;var b=st.birds[idx],o=objs[s],bp=(kind==='water'?o.care.w:o.care.f).grp.position,cost=careCost(idx,kind);
  if(kind==='water'){
   if(b.water>0.95){floatText('Воды достаточно',px,py,'#9fd8ff',16);return;}
-  b.water=1;burst(bp.x,bp.y,bp.z,18,0x6fb8ff,cellW*0.7,cellW*0.5);play('water');floatText('💧 Напоена',px,py,'#9fd8ff',18);}
+  if(st.coins<cost){floatText('Не хватает монет: 🪙'+fmt(cost),px,py,'#ff8a8a',16);play('err');return;}
+  st.coins-=cost;b.water=1;burst(bp.x,bp.y,bp.z,18,0x6fb8ff,cellW*0.7,cellW*0.5);play('water');floatText('💧 Напоена  −🪙'+fmt(cost),px,py,'#9fd8ff',18);}
  else{
   if(b.food>0.95){floatText('Уже сыта',px,py,'#F2A33A',16);return;}
-  if(st.grain<=0){floatText('Нет зерна! Купи в магазине',px,py,'#ff8a8a',16);play('err');return;}
-  st.grain--;b.food=1;burst(bp.x,bp.y,bp.z,18,0xe8b44a,cellW*0.7,cellW*0.5);play('feed');floatText('🌾 Накормлена',px,py,'#F2A33A',18);}
+  if(st.coins<cost){floatText('Не хватает монет: 🪙'+fmt(cost),px,py,'#ff8a8a',16);play('err');return;}
+  st.coins-=cost;b.food=1;burst(bp.x,bp.y,bp.z,18,0xe8b44a,cellW*0.7,cellW*0.5);play('feed');floatText('🌾 Накормлена  −🪙'+fmt(cost),px,py,'#F2A33A',18);}
  b.mood=Math.min(1,b.mood+0.08);o.cheer={t:0,dur:1.0};hud();}
+function careNeed(kind){var n=0,c=0;st.slots.forEach(function(idx,s){if(idx<0||s>=st.nsl)return;var b=st.birds[idx];if(kind==='water'?b.water<0.9:b.food<0.9){n++;c+=careCost(idx,kind);}});return {n:n,c:c};}
 function careAll(kind){
- st.slots.forEach(function(idx,s){if(idx<0||s>=st.nsl)return;var b=st.birds[idx],bp=(kind==='water'?objs[s].care.w:objs[s].care.f).grp.position;
-  if(kind==='water'&&b.water<0.9){b.water=1;burst(bp.x,bp.y,bp.z,10,0x6fb8ff,cellW*0.6,cellW*0.4);}
-  if(kind==='food'&&b.food<0.9&&st.grain>0){st.grain--;b.food=1;burst(bp.x,bp.y,bp.z,10,0xe8b44a,cellW*0.6,cellW*0.4);}});
- play(kind==='water'?'water':'feed');}
+ var paid=0,done=0;
+ st.slots.forEach(function(idx,s){if(idx<0||s>=st.nsl)return;var b=st.birds[idx],bp=(kind==='water'?objs[s].care.w:objs[s].care.f).grp.position,cost=careCost(idx,kind);
+  if(kind==='water'&&b.water<0.9&&st.coins>=cost){st.coins-=cost;paid+=cost;done++;b.water=1;burst(bp.x,bp.y,bp.z,10,0x6fb8ff,cellW*0.6,cellW*0.4);}
+  if(kind==='food'&&b.food<0.9&&st.coins>=cost){st.coins-=cost;paid+=cost;done++;b.food=1;burst(bp.x,bp.y,bp.z,10,0xe8b44a,cellW*0.6,cellW*0.4);}});
+ if(done){play(kind==='water'?'water':'feed');var rc=cv.getBoundingClientRect();floatText((kind==='water'?'💧':'🌾')+' ×'+done+'  −🪙'+fmt(paid),rc.width/2,rc.height/2,'#F6E7C1',20);}
+ else play('err');}
 function careHtml(){
- var th=0,hu=0;st.slots.forEach(function(idx,s){if(idx<0||s>=st.nsl)return;var b=st.birds[idx];if(b.water<0.9)th++;if(b.food<0.9)hu++;});
- return '<h3>Уход за птицами</h3>'+card('💧','Напоить всех','Бесплатно. Хотят пить: '+th,btn('Напоить','waterall',0,th>0,'alt'))
-  +card('🌾','Покормить всех','Зерна: '+st.grain+'. Нужно накормить: '+hu,btn('Накормить','foodall',0,hu>0&&st.grain>0))
-  +'<div class="note">Сытая и напоенная птица несётся на 10% быстрее. Голодная или жаждущая замедляется, а совсем без еды или воды перестаёт нести яйца. Ухаживать можно и на ферме: касайся чаш под птицами или значков над ними. Зерно продаётся в магазине.</div>';}
+ var w=careNeed('water'),f=careNeed('food');
+ return '<h3>Уход за птицами</h3>'+card('💧','Напоить всех','Хотят пить: '+w.n+(w.n?' · цена 🪙'+fmt(w.c):''),btn('Напоить','waterall',0,w.n>0&&st.coins>=w.c,'alt'))
+  +card('🌾','Покормить всех','Хотят есть: '+f.n+(f.n?' · цена 🪙'+fmt(f.c):''),btn('Накормить','foodall',0,f.n>0&&st.coins>=f.c))
+  +'<div class="note">Еда и вода стоят монет: чем дороже яйцо птицы, тем дороже её уход. Сытая и напоенная птица несётся на 10% быстрее. Голодная или жаждущая замедляется, а совсем без еды или воды перестаёт нести яйца. Ухаживать можно и на ферме: касайся чаш под птицами или значков над ними.</div>';}
 function animCare(o,b,idx,dt){
  var c=o.care,Rr=c.Rr;
  c.w.fill.scale.y=Rr*(0.05+0.4*b.water);c.f.fill.scale.y=Rr*(0.05+0.4*b.food);
@@ -671,11 +732,20 @@ function tierCount(k){var c=0;for(var i=0;i<NB;i++)if(BD[i].type===k)c+=st.inv[i
 function takeTier(k,n){for(var i=0;i<NB&&n>0;i++)if(BD[i].type===k){var d=Math.min(n,st.inv[i]);st.inv[i]-=d;n-=d;}}
 function barnCost(){return Math.round(400*Math.pow(1.7,st.barn));}
 function mktTick(){for(var k=0;k<4;k++){var m=st.mkt.m[k],nm=m+(1-m)*0.1+R(-0.09,0.09);nm=Math.max(0.6,Math.min(1.6,nm));st.mkt.d[k]=nm>m+0.005?1:nm<m-0.005?-1:0;st.mkt.m[k]=nm;}hud();}
-function genOrder(){var pool=[],i;for(i=0;i<NB;i++)if(st.own[i])pool.push(i);i=pool[Math.floor(Math.random()*pool.length)];
- var tp=BD[i].type,q=tp===0?Math.round(R(8,20)):tp===1?Math.round(R(5,12)):Math.round(R(3,8));
- return {bird:i,qty:q,c:Math.round(q*BD[i].val*R(1.6,2.2)*(1+0.05*st.upg[i])),g:(tp>=1&&Math.random()<0.4)?1:0};}
-function ensureOrders(){while(st.orders.length<3)st.orders.push(genOrder());}
-var EXR=[200,60,20,6],MS=[25,250,2500],MR=[1,3,10];
+function genOrder(){
+ var pool=[],i;st.slots.forEach(function(x){if(x>=0)pool.push(x);});if(!pool.length)for(i=0;i<NB;i++)if(st.own[i])pool.push(i);
+ i=pool[Math.floor(Math.random()*pool.length)];
+ var tp=BD[i].type,q=tp===0?Math.round(R(8,20)):tp===1?Math.round(R(5,12)):tp===2?Math.round(R(3,8)):Math.round(R(2,5));
+ return {cu:Math.floor(Math.random()*CUST.length),bird:i,qty:q,c:Math.round(q*BD[i].val*R(1.8,2.6)*(1+0.05*st.upg[i])),g:(tp>=1&&Math.random()<0.4)?1:(tp===3?1:0),exp:Date.now()+R(8,18)*60000};}
+function orderTick(){
+ var now=Date.now();st.orders=st.orders.filter(function(o){return o.exp>now;});
+ if(st.orders.length<4&&now>=st.nextOrder){st.orders.push(genOrder());st.nextOrder=now+R(60,120)*1000;updBadges();}}
+function ensureOrders(){
+ var now=Date.now();st.orders.forEach(function(o){if(o.exp===undefined)o.exp=now+15*60000;if(o.cu===undefined)o.cu=Math.floor(Math.random()*CUST.length);});
+ st.orders=st.orders.filter(function(o){return o.exp>now;});
+ while(st.orders.length<2)st.orders.push(genOrder());
+ if(!st.nextOrder||st.nextOrder<now)st.nextOrder=now+R(30,90)*1000;}
+var EXR=[100,20,8,3],MS=[25,250,2500],MR=[1,3,10];
 function gemBuyCost(){return Math.round(1000*Math.pow(Math.max(1,st.level),1.4));}
 function gemSellGet(){return Math.round(0.3*gemBuyCost());}
 function updSell(){var b=document.getElementById('sell');if(!b)return;var tt=total();b.innerHTML=(tt>0?ICO.sell:ICO.sellEmpty)+'<small>'+(tt>0?'Продать':'Рынок')+'</small>'+(tt>0?'<em>'+emo('🪙')+fmt(stockValue())+'</em>':'');}
@@ -687,8 +757,10 @@ function marketAct(a,i){
  if(a==='sellb'){sellBird(i,st.inv[i]);return true;}
  if(a==='sellall'){sellAll(false);return true;}
  if(a==='barn'){var c=barnCost();if(st.coins>=c){st.coins-=c;st.barn++;say('📦 Амбар расширен: '+cap()+' яиц',1800);}return true;}
- if(a==='order'){var od=st.orders[i];if(st.inv[od.bird]>=od.qty){st.inv[od.bird]-=od.qty;st.coins+=od.c;st.gems+=od.g;addXp(od.qty*TYPES[BD[od.bird].type].xp*2);st.orders[i]=genOrder();say('Заказ выполнен: 🪙'+fmt(od.c)+(od.g?' 💎'+od.g:''),2000);}return true;}
- if(a==='reroll'){st.orders[i]=genOrder();return true;}
+ if(a==='order'){var od=st.orders[i];if(od&&st.inv[od.bird]>=od.qty){st.inv[od.bird]-=od.qty;st.coins+=od.c;st.gems+=od.g;addXp(od.qty*TYPES[BD[od.bird].type].xp*2);st.orders.splice(i,1);st.nextOrder=Math.min(st.nextOrder,Date.now()+25000);say('Заказ выполнен!\n'+CUST[od.cu].n+' доволен\n🪙'+fmt(od.c)+(od.g?' 💎'+od.g:''));}return true;}
+ if(a==='reroll'){st.orders.splice(i,1);st.nextOrder=Math.min(st.nextOrder,Date.now()+25000);return true;}
+ if(a==='claimcoll'){claimCollection();return true;}
+ if(a==='exgall'){var nn=Math.floor(tierCount(i)/EXR[i]);if(nn>0){takeTier(i,nn*EXR[i]);st.gems+=nn;say('Обмен!\n💎 +'+nn);}return true;}
  if(a==='exg'){if(tierCount(i)>=EXR[i]){takeTier(i,EXR[i]);st.gems+=1;say('💎 +1',1200);}return true;}
  if(a==='buygem'){var c2=gemBuyCost();if(st.coins>=c2){st.coins-=c2;st.gems+=1;}return true;}
  if(a==='sellgem'){if(st.gems>=1){st.gems-=1;st.coins+=gemSellGet();}return true;}
@@ -714,27 +786,31 @@ function panelMarket(){
   for(i=0;i<NB;i++){if(st.inv[i]<=0)continue;any=true;h+=card(BD[i].ico,'Яйцо: '+BN[i],'В запасе: '+st.inv[i]+' · цена 🪙'+fmt(price(i))+' за штуку',btn('1','sell1',i,true)+btn('Все','sellb',i,true));}
   if(!any)h+='<div class="note">Склад пуст. Собирай яйца на ферме.</div>';}
  else if(mtab==='orders'){
-  h+='<div class="note">Покупатели платят больше рынка. Собери нужные яйца и сдай заказ.</div>';
-  st.orders.forEach(function(od,k){var have=st.inv[od.bird];h+=card(BD[od.bird].ico,'Заказ: '+BN[od.bird]+' ×'+od.qty,'Есть '+have+' / '+od.qty+' · награда 🪙'+fmt(od.c)+(od.g?' 💎'+od.g:'')+pbar(have,od.qty),btn('Сдать','order',k,have>=od.qty)+btn('↻','reroll',k,true));});}
+  h+='<div class="note">К тебе приходят покупатели и платят больше рынка. Новые заказы появляются каждые 1–2 минуты, у каждого есть время. Собери нужные яйца и сдай заказ.</div>';
+  if(!st.orders.length)h+='<div class="note">Покупатели скоро придут...</div>';
+  st.orders.forEach(function(od,k){var have=st.inv[od.bird],cu=CUST[od.cu];
+   h+=card(custIco(od.cu),cu.n+' · ⏱ '+fmtTime((od.exp-Date.now())/1000),'«'+cu.line+'»<br>Нужно: '+od.qty+' × яйцо «'+BN[od.bird]+'». Есть '+have+'. Награда 🪙'+fmt(od.c)+(od.g?' 💎'+od.g:'')+pbar(have,od.qty),btn('Сдать','order',k,have>=od.qty)+btn('✕','reroll',k,true),false,have>=od.qty);});}
  else if(mtab==='swap'){
-  h+='<div class="note">Яйца и монеты можно менять на 💎.</div><h3>Яйца в 💎</h3>';
-  for(i=0;i<4;i++){var hv=tierCount(i);h+=card(tierIco(i),TYPES[i].name+' яйца → 💎1','Нужно '+EXR[i]+' яиц, есть '+hv,btn('Обменять','exg',i,hv>=EXR[i],'alt'));}
+  h+='<div class="note">Яйца и монеты можно менять на 💎. Это обычная функция игры: просто накопи нужное число яиц нужного типа. Золотые, радужные и кристальные яйца несут птицы с высоких уровней.</div><h3>Яйца в 💎</h3>';
+  for(i=0;i<4;i++){var hv=tierCount(i);h+=card(tierIco(i),TYPES[i].name+' яйца → 💎1','Нужно '+EXR[i]+' яиц, есть '+hv+pbar(hv,EXR[i]),btn('Обменять','exg',i,hv>=EXR[i],'alt')+(hv>=2*EXR[i]?btn('Все','exgall',i,true,'alt'):''),false,hv>=EXR[i]);}
   h+='<h3>Монеты и 💎</h3>';
   h+=card('🪙','Купить 💎1','Цена растёт с уровнем',btn('🪙'+fmt(gemBuyCost()),'buygem',0,st.coins>=gemBuyCost(),'alt'));
   h+=card('💎','Продать 💎1','Курс хуже, чем покупка',btn('🪙'+fmt(gemSellGet()),'sellgem',0,st.gems>=1));}
  else{
-  h+='<div class="note">Собирай яйца каждой птицы и получай 💎 за 25, 250 и 2500 яиц.</div>';
-  for(i=0;i<NB;i++){var cl=st.cntCl[i],nx=cl<3?MS[cl]:null,ok=nx!==null&&st.cnt[i]>=nx;
-   h+=card(BD[i].ico,BN[i],'Собрано яиц: '+st.cnt[i]+(nx?' · цель '+nx+' (💎'+MR[cl]+')'+pbar(st.cnt[i],nx):' · все награды получены'),ok?btn('💎'+MR[cl],'book',i,true,'alt'):'',!st.own[i]);}}
+  var cl0=collReady(),clv=Math.min(st.chest,CHEST.length-1);
+  h+=card(chestIco(clv),'Сундук коллекции · уровень '+(clv+1),cl0>0?'Готово наград: '+cl0+'. Нажми «Забрать»: получишь 💎, а сундук станет красивее':'Собирай яйца, чтобы открыть новые награды',btn('Забрать','claimcoll',0,cl0>0,'alt'),false,cl0>0);
+  h+='<div class="note">За 25, 250 и 2500 собранных яиц каждой птицы даётся 💎. Сундук с иконкой на ферме меняет вид после каждого получения.</div>';
+  for(i=0;i<NB;i++){var cl=st.cntCl[i],nx=cl<3?MS[cl]:null;
+   h+=card(BD[i].ico,BN[i],'Собрано яиц: '+st.cnt[i]+(nx?' · цель '+nx+' (💎'+MR[cl]+')'+pbar(st.cnt[i],nx):' · все награды получены'),(nx&&st.cnt[i]>=nx)?'<b class="tbd" style="position:static;display:inline-block">!</b>':'',!st.own[i]);}}
  return h;}
 
 /* ---------- ежедневный подарок (линейка на 7 дней) ---------- */
 function dailyState(){var d=st.daily,y=new Date();y.setDate(y.getDate()-1);if(d.last!==todayKey&&d.last!==dayKey(y))d.streak=0;return {can:d.last!==todayKey,day:d.streak%7+1,cycle:Math.floor(d.streak/7)};}
-function dailyReward(day,cycle){var L=Math.max(1,st.level);return {c:Math.round(80*L*day*(1+0.25*cycle)),g:day===3?1:day===5?2:day===7?5:0,gr:day%2===0?10:0,boost:day===7};}
+function dailyReward(day,cycle){var L=Math.max(1,st.level);return {c:Math.round(80*L*day*(1+0.25*cycle)),g:day===3?1:day===5?2:day===7?5:0,boost:day===7};}
 function claimDaily(){
  var ds=dailyState();if(!ds.can)return;var r=dailyReward(ds.day,ds.cycle);
- st.coins+=r.c;st.gems+=r.g;st.grain+=r.gr;if(r.boost)st.x2=Math.max(Date.now(),st.x2)+600000;st.daily.streak++;st.daily.last=todayKey;
- say('Подарок дня '+ds.day+' получен!\n🪙'+fmt(r.c)+(r.g?' 💎'+r.g:'')+(r.gr?'\n🌾 +'+r.gr+' зерна':'')+(r.boost?'\nДвойной доход на 10 минут':''));}
+ st.coins+=r.c;st.gems+=r.g;if(r.boost)st.x2=Math.max(Date.now(),st.x2)+600000;st.daily.streak++;st.daily.last=todayKey;
+ say('Подарок дня '+ds.day+' получен!\n🪙'+fmt(r.c)+(r.g?' 💎'+r.g:'')+(r.boost?'\nДвойной доход на 10 минут':''));}
 function dailyHtml(){
  var ds=dailyState(),i,r,dn=ds.can?ds.day-1:(st.daily.streak%7===0?7:st.daily.streak%7),h='<h3>Ежедневный подарок</h3><div class="cal">';
  for(i=1;i<=7;i++){r=dailyReward(i,ds.cycle);
@@ -754,7 +830,6 @@ function badgeCounts(){
  for(i=0;i<NB;i++)if(st.cntCl[i]<3&&st.cnt[i]>=MS[st.cntCl[i]])c.market++;
  if(total()>=cap())c.market++;
  DECOR.forEach(function(d){if(!st.decor[d.id]&&st.coins>=d.price)c.shop++;});
- ACC.forEach(function(a){if(!st.accOwn[a.id]&&(a.cur==='g'?st.gems>=a.price:st.coins>=a.price))c.shop++;});
  QUESTS.forEach(function(q,k){if(st.q.p[q.id]>=q.need&&!st.q.cl[k])c.friends++;});
  if(dailyState().can)c.friends++;
  HELPERS.forEach(function(h){if(st.level>=h.lvl&&!st.seenH[h.id])c.friends++;});
@@ -769,7 +844,7 @@ var INTRO=[
  'Зачем нужны монеты 🪙\nНа них улучшаешь птиц (яйца растут быстрее и стоят дороже), покупаешь новых птиц, открываешь слоты и расширяешь склад. Всё это в разделах «Птицы» и «Рынок».',
  'Уровни ⭐\nЗа каждое яйцо ты получаешь опыт. Новый уровень даёт награду и открывает новых птиц, помощников и эмоции.',
  'Птицы живые 💖\nГладь птиц касанием: они отвечают эмоциями и несутся быстрее. Под именем три полоски: настроение (розовая), еда (жёлтая) и вода (синяя).',
- 'Корми и пои птиц 🌾💧\nКогда у птицы пустеет еда или вода, над ней появляется значок. Коснись значка или чаши под птицей. Вода бесплатная, зерно покупается в магазине. Сытая птица несётся быстрее, голодная замедляется и может совсем остановиться.',
+ 'Корми и пои птиц 🌾💧\nКогда у птицы пустеет еда или вода, над ней появляется значок. Коснись значка или чаши под птицей, и уход спишет монеты. Чем дороже яйцо птицы, тем дороже её уход. Сытая птица несётся быстрее, голодная замедляется и может совсем остановиться.',
  'Подсказки всегда рядом ❓\nКнопка ❓ вверху экрана открывает справку. А надпись «🎯» вверху всегда подсказывает следующую цель.'];
 function showIntro(){INTRO.forEach(function(t){say(t);});st.tut.intro=true;save();}
 function cheapestUp(){var m=Infinity,i;for(i=0;i<NB;i++)if(st.own[i]&&st.upg[i]<MAXUP)m=Math.min(m,upCost(i));return m;}
@@ -796,16 +871,59 @@ var HELP=[
  ['📋','Заказы покупателей','В «Рынок → Заказы» покупатели просят определённые яйца и платят больше рынка, иногда дают 💎.'],
  ['🪙','Зачем монеты','Улучшение птиц (яйца быстрее и дороже), новые птицы, слоты фермы, расширение склада, корм, декор и аксессуары.'],
  ['⭐','Опыт и уровни','За каждое яйцо ты получаешь опыт, редкие яйца дают больше. Новый уровень даёт монеты, иногда 💎, новую эмоцию птиц и открывает птиц, слоты и помощников.'],
- ['🌾','Еда и вода','Под каждой птицей две чаши: с водой (синяя) и с зерном. Когда еда или вода кончается, над птицей появляется значок. Касание чаши или значка пополняет запас. Вода бесплатная, зерно стоит монет (магазин, 10 штук). Сытая и напоенная птица несётся на 10% быстрее, голодная медленнее, а совсем без еды или воды яйца не растут. Автопоилка и автокормушка в магазине делают уход автоматическим.'],
+ ['🌾','Еда и вода','Под каждой птицей две чаши: с водой (синяя) и с кормом. Когда еда или вода кончается, над птицей появляется значок. Касание чаши или значка пополняет запас и списывает монеты (дорогим птицам уход стоит больше). Сытая и напоенная птица несётся на 10% быстрее, голодная медленнее, а совсем без еды или воды яйца не растут. Автопоилка и автокормушка в магазине делают уход автоматическим.'],
  ['💖','Настроение птиц','Гладь птиц касанием: шкала под именем растёт, птица отвечает эмоцией и несётся до 60% быстрее. Настроение медленно падает. Корм из магазина поднимает его сразу.'],
  ['🪹','Слоты и птицы','На ферме 6 мест (слотов). Нажми табличку птицы, чтобы заменить её, или табличку пустого слота, чтобы выбрать птицу. У каждой птицы свой тип яйца: обычное, золотое, радужное или кристальное.'],
- ['🐒','Помощники','С уровнями открываются обезьяна, лягушка, ленивец и змея. Они сами прыгают или ползут за готовыми яйцами и приносят лишние яйца на склад.'],
- ['🏮','Декор и уют','Декор из магазина украшает ферму и увеличивает цену яиц. Аксессуары надеваются на всех птиц.'],
+ ['🐒','Помощники','С каждым уровнем начиная со 2-го приходит новый помощник: бабочка, стрекоза, лягушка, обезьяна, летяга, хамелеон, лемур, ленивец, змея и летучая мышь. Сами подлетают, прыгают или ползут за готовыми яйцами и приносят их на склад, а иногда и лишнее яйцо.'],
+ ['🏮','Декор и уют','Декор из магазина украшает ферму и увеличивает цену яиц.'],
  ['💎','Золотые яйца 💎','Редкая валюта. Даётся за уровни, задания, заказы, коллекцию и кристальные яйца. Тратится на мгновенный рост яиц, двойной доход и редкие аксессуары. В «Рынок → Обмен» их можно менять на монеты и обратно.'],
  ['💡','Советы','Сначала улучшай дешёвых птиц. Заходи каждый день за подарком. Выполняй задания дня в «Друзьях». Следи за складом и ценами на рынке.']];
 function panelHelp(){var gi=goalInfo(),h='<h2>Как играть</h2>'+card('🎯','Следующая цель',gi.t,gi.go&&gi.go!=='farm'?btn('Перейти','go',0,true):'',false,true);
  HELP.forEach(function(x){h+=card(x[0],x[1],x[2],'');});
  h+='<div style="margin:12px 0">'+btn('Показать обучение ещё раз','intro',0,true)+'</div>';return h;}
+
+/* ---------- сундук коллекции и колесо фортуны ---------- */
+function collReady(){var n=0,i,cl;for(i=0;i<NB;i++){cl=st.cntCl[i];while(cl<3&&st.cnt[i]>=MS[cl]){n++;cl++;}}return n;}
+function claimCollection(){
+ var g=0,n=0,i;
+ for(i=0;i<NB;i++){while(st.cntCl[i]<3&&st.cnt[i]>=MS[st.cntCl[i]]){g+=MR[st.cntCl[i]];st.cntCl[i]++;n++;}}
+ if(!n)return;
+ st.gems+=g;st.chest++;play('level');say('Коллекция!\n💎 +'+g+' ('+n+' наград)\nСундук стал красивее: уровень '+(Math.min(st.chest,CHEST.length-1)+1));}
+function updColl(){
+ var b=document.getElementById('coll'),w=document.getElementById('whl');if(!b||!w)return;
+ var n=collReady(),fr=st.wheel.last!==todayKey;
+ b.innerHTML=chestIco(Math.min(st.chest,CHEST.length-1))+(n>0?'<b class="badge" style="display:block">'+n+'</b>':'');b.className=n>0?'sq glow':'sq';
+ w.innerHTML=wheelMini()+(fr?'<b class="badge" style="display:block">1</b>':'');w.className=fr?'sq glow':'sq';}
+document.getElementById('coll').addEventListener('click',function(){if(collReady()>0)claimCollection();else{mtab='book';openPanel('market');}hud();save();});
+document.getElementById('whl').addEventListener('click',function(){openPanel('wheel');});
+var wheelAngle=0,spinning=false;
+function spinCost(){return Math.round(10+8*st.level);}
+function pickPrize(){var w=[25,12,18,14,3,12,6,10],r=Math.random()*100,acc=0,i;for(i=0;i<8;i++){acc+=w[i];if(r<acc)return i;}return 0;}
+function doSpin(){
+ if(spinning)return;
+ var free=st.wheel.last!==todayKey,cost=spinCost();
+ if(!free&&st.coins<cost){play('err');say('Не хватает монет для вращения: 🪙'+fmt(cost));return;}
+ if(free)st.wheel.last=todayKey;else st.coins-=cost;
+ var idx=pickPrize(),jit=R(-16,16),F=wheelAngle+360*5+(((-(idx*45+22.5+jit)-wheelAngle)%360)+360)%360,el=document.getElementById('wheelImg');
+ spinning=true;
+ if(el){el.style.transition='transform 4.2s cubic-bezier(.12,.7,.15,1)';el.style.transform='rotate('+F+'deg)';}
+ wheelAngle=F;play('ui');updColl();
+ setTimeout(function(){spinning=false;givePrize(idx,cost);hud();save();},4400);}
+function givePrize(idx,cost){
+ var m=Date.now(),txt='';
+ if(idx===0||idx===1||idx===4){var k=idx===0?1:idx===1?2:6;st.coins+=cost*k;txt='Монеты: 🪙'+fmt(cost*k);}
+ else if(idx===2){var pool=[],i;st.slots.forEach(function(x){if(x>=0)pool.push(x);});if(!pool.length)for(i=0;i<NB;i++)if(st.own[i])pool.push(i);
+  var b=pool[Math.floor(Math.random()*pool.length)],n=Math.max(0,Math.min(12,cap()-total()));st.inv[b]+=n;st.cnt[b]+=n;st.eggs+=n;txt='Яйца: '+n+' × «'+BN[b]+'» на склад';}
+ else if(idx===3){st.spd=Math.max(m,st.spd)+300000;txt='Яйца растут ×2 быстрее 5 минут';}
+ else if(idx===5){st.x2=Math.max(m,st.x2)+600000;txt='Двойной доход на 10 минут';}
+ else if(idx===6){st.gems+=2;txt='Кристаллы: 💎 +2';}
+ else{st.xp2=Math.max(m,st.xp2)+600000;txt='Опыт ×2 на 10 минут';}
+ play('level');say('Колесо фортуны!\nТвой выигрыш:\n'+txt);}
+function panelWheel(){
+ var free=st.wheel.last!==todayKey,cost=spinCost();
+ return '<h2>Колесо фортуны</h2><div class="wheelbox"><div class="ptr"></div><div id="wheelImg" style="transform:rotate('+wheelAngle+'deg)">'+wheelSvg()+'</div></div>'
+  +card('🎡',free?'Бесплатное вращение':'Вращение за монеты',free?'Раз в день крутишь бесплатно!':'Цена вращения: 🪙'+fmt(cost),btn(free?'Крутить':'🪙'+fmt(cost),'spin',0,!spinning&&(free||st.coins>=cost)),false,free)
+  +'<div class="note">Всегда выигрываешь что-то: монеты, яйца на склад, кристаллы или усиления (рост ×2, доход ×2, опыт ×2). Цена вращения маленькая и растёт вместе с уровнем.</div>';}
 
 /* ---------- панели ---------- */
 function btn(label,act,i,ok,cls){return '<button class="b'+(ok===false?' off':'')+(cls?' '+cls:'')+'" data-act="'+act+'" data-i="'+i+'">'+label+'</button>';}
@@ -839,8 +957,7 @@ function panelShop(){
  var L=Math.max(1,st.level);
  var h='<h2>Магазин</h2><div class="note">Уют от декора увеличивает весь доход монет. Сейчас бонус: +'+Math.round((cozy()-1)*100)+'%.</div><h3>Лакомства (настроение)</h3>';
  FEED.forEach(function(f,i){var p=Math.round(f.price*(1+L*0.3));h+=card(f.ico,f.name,f.desc,btn('🪙'+fmt(p),'feed',i,st.coins>=p));});
- var gp=Math.round(40*(1+L*0.3));
- h+='<h3>Уход</h3>'+card('🌾','Зерно ×10','Для кормления птиц. Сейчас у тебя: '+st.grain,btn('🪙'+fmt(gp),'grain',0,st.coins>=gp))+card('⛲','Автопоилка','Вода у птиц пополняется сама',st.autoW?'✔ куплено':btn('🪙'+fmt(3000),'autoW',0,st.coins>=3000))+card('🥣','Автокормушка','Сама берёт зерно со склада, когда птица голодна',st.autoF?'✔ куплено':btn('🪙'+fmt(15000),'autoF',0,st.coins>=15000));
+ h+='<h3>Автоуход</h3>'+card('⛲','Автопоилка','Сама поит птиц, когда воды мало (за монеты)',st.autoW?'✔ куплено':btn('🪙'+fmt(3000),'autoW',0,st.coins>=3000))+card('🥣','Автокормушка','Сама кормит птиц, когда еды мало (за монеты)',st.autoF?'✔ куплено':btn('🪙'+fmt(15000),'autoF',0,st.coins>=15000));
  h+='<h3>Усилители за монеты</h3>';
  var ps=150*L,px=250*L;
  h+=card('🧪','Нектар скорости','Яйца растут ×2 быстрее 5 минут'+(Date.now()<st.spd?' (ещё '+Math.ceil((st.spd-Date.now())/60000)+' мин)':''),btn('🪙'+fmt(ps),'cspd',0,st.coins>=ps));
@@ -850,9 +967,7 @@ function panelShop(){
  h+=card('🚀','Двойной доход','Монеты ×2 на 10 минут'+(Date.now()<st.x2?' (ещё '+Math.ceil((st.x2-Date.now())/60000)+' мин)':''),btn('💎2','boost',1,st.gems>=2,'alt'));
  h+='<h3>Декор фермы</h3>';
  DECOR.forEach(function(d,i){h+=card(d.ico,d.name,'Уют +'+Math.round(d.bonus*100)+'% к доходу',st.decor[d.id]?'✔ куплено':btn('🪙'+fmt(d.price),'dec',i,st.coins>=d.price));});
- h+='<h3>Аксессуары для птиц</h3><div class="note">Надевается на всех птиц фермы.</div>';
- ACC.forEach(function(a,i){var own=st.accOwn[a.id],worn=st.acc===a.id;
-  h+=card(a.ico,a.name,a.cur==='g'?'Редкий аксессуар за 💎':'Украшение для головы',own?btn(worn?'Снять':'Надеть','wear',i,true):btn((a.cur==='g'?'💎':'🪙')+fmt(a.price),'acc',i,a.cur==='g'?st.gems>=a.price:st.coins>=a.price,a.cur==='g'?'alt':''),false,worn);});
+ /* аксессуары для птиц: скрыты, появятся в платной версии */
  h+='<h3>За реальные деньги</h3>';
  REAL.forEach(function(r,i){h+=card(r.ico,r.name,r.desc,btn('Скоро','real',i,false),true);});
  h+='<div class="note">Покупки за реальные деньги заработают после публикации игры в Google Play. 💎 можно получить и бесплатно: за уровни, задания, подарки и кристальные яйца.</div>';
@@ -871,14 +986,15 @@ function panelSettings(){
  h+='<h3>Мир</h3>'+card('🌗','Время суток','Авто: день и ночь по времени на телефоне',btn({auto:'Авто',day:'День',night:'Ночь'}[st.tod||'auto'],'tod',0,true))+card('🌧️','Погода','Авто: иногда идёт дождь',btn({auto:'Авто',rain:'Дождь',clear:'Ясно'}[st.wx||'auto'],'wx',0,true));
  h+='<h3>Помощь</h3>'+card('❓','Как играть','Справка по всем возможностям игры',btn('Открыть','openhelp',0,true))+card('📖','Обучение','Показать вступительные окна ещё раз',btn('Показать','intro',0,true));
  return h;}
-function renderPanel(){
+function renderPanel(){if(panelName==='wheel'&&spinning)return;
  var sc=panel.scrollTop;
- panel.innerHTML=emo(({birds:panelBirds,market:panelMarket,help:panelHelp,settings:panelSettings,pick:panelPick,shop:panelShop,friends:panelFriends}[panelName]||panelFriends)());
+ panel.innerHTML=emo(({birds:panelBirds,market:panelMarket,help:panelHelp,settings:panelSettings,pick:panelPick,shop:panelShop,friends:panelFriends,wheel:panelWheel}[panelName]||panelFriends)());
  panel.scrollTop=sc;}
 function fxSlot(s){var o=objs[s];burst(o.cx*ke,o.cy*ke,EGGZ,24,0xF2A33A,cellW*1.1,cellW*0.5);}
 function act(a,i){
  if(a==='back'){openPanel('farm');return;}
  if(a==='go'){var go=goalInfo().go;if(go)openPanel(go);return;}
+ if(a==='spin'){doSpin();return;}
  if(a==='openhelp'){openPanel('help');return;}
  if(a==='daily'){claimDaily();play('buy');hud();save();return;}
  if(marketAct(a,i)){play(a.indexOf('sell')===0?'coin':(a==='mtab'||a==='reroll')?'':'buy');hud();save();return;}
@@ -895,18 +1011,15 @@ function act(a,i){
  else if(a==='cspd'){var ps=150*Math.max(1,st.level);if(st.coins<ps)return;st.coins-=ps;st.spd=Math.max(Date.now(),st.spd)+300000;say('🧪 Яйца растут ×2 быстрее 5 минут',1800);}
  else if(a==='cxp'){var px=250*Math.max(1,st.level);if(st.coins<px)return;st.coins-=px;st.xp2=Math.max(Date.now(),st.xp2)+600000;say('🍀 Опыт ×2 на 10 минут',1800);}
  else if(a==='dec'){var dd=DECOR[i];if(st.coins<dd.price||st.decor[dd.id])return;st.coins-=dd.price;st.decor[dd.id]=true;updDecor();say(dd.ico+' '+dd.name+': уют +'+Math.round(dd.bonus*100)+'%',2200);}
- else if(a==='acc'){var ac=ACC[i],ok=ac.cur==='g'?st.gems>=ac.price:st.coins>=ac.price;if(!ok||st.accOwn[ac.id])return;if(ac.cur==='g')st.gems-=ac.price;else st.coins-=ac.price;st.accOwn[ac.id]=true;st.acc=ac.id;applyAcc();say(ac.ico+' '+ac.name+' надет на всех птиц',2000);}
- else if(a==='wear'){var aw=ACC[i];st.acc=(st.acc===aw.id)?'':aw.id;applyAcc();}
- else if(a==='wx'){st.wx=st.wx==='auto'?'rain':st.wx==='rain'?'clear':'auto';}
- else if(a==='tod'){st.tod=st.tod==='auto'?'day':st.tod==='day'?'night':'auto';}
+ else if(a==='wx'){st.wx=st.wx==='auto'?'rain':st.wx==='rain'?'clear':'auto';if(st.wx==='rain')rainF=Math.max(rainF,0.7);if(st.wx==='clear')rainF=0;applyTod(9);}
+ else if(a==='tod'){st.tod=st.tod==='auto'?'day':st.tod==='day'?'night':'auto';applyTod(9);}
  else if(a==='sndm'){st.snd.m=!st.snd.m;applyAudio();}
  else if(a==='snds'){st.snd.s=!st.snd.s;applyAudio();}
  else if(a==='intro'){openPanel('farm');showIntro();}
  else if(a==='waterall'){careAll('water');}
  else if(a==='foodall'){careAll('food');}
- else if(a==='grain'){var gp2=Math.round(40*(1+Math.max(1,st.level)*0.3));if(st.coins<gp2)return;st.coins-=gp2;st.grain+=10;say('🌾 +10 зерна');}
  else if(a==='autoW'){if(st.coins<3000||st.autoW)return;st.coins-=3000;st.autoW=true;say('⛲ Автопоилка установлена!\nВода у птиц теперь пополняется сама.');}
- else if(a==='autoF'){if(st.coins<15000||st.autoF)return;st.coins-=15000;st.autoF=true;say('🥣 Автокормушка установлена!\nОна сама берёт зерно со склада.');}
+ else if(a==='autoF'){if(st.coins<15000||st.autoF)return;st.coins-=15000;st.autoF=true;say('🥣 Автокормушка установлена!\nОна сама кормит птиц за монеты.');}
  else if(a==='real'){say('Покупки за реальные деньги заработают после выхода в Google Play',2400);}
  else if(a==='boost'){
   if(i===0){if(st.gems<3)return;st.gems-=3;st.birds.forEach(function(b,k){if(st.own[k]&&!b.ready)b.prog=0.999;});say('⚡ Яйца созревают!',1500);}
@@ -916,7 +1029,7 @@ function act(a,i){
 function applyAcc(){for(var k in models){models[k].accId=st.acc;setAccessory(models[k],st.acc);}}
 panel.addEventListener('click',function(e){var b=e.target.closest('[data-act]');if(!b||b.classList.contains('off'))return;act(b.dataset.act,+b.dataset.i);});
 function openPanel(name){
- panelName=name;if(name==='friends'){HELPERS.forEach(function(h){if(st.level>=h.lvl)st.seenH[h.id]=true;});}updSell();updBadges();if(name!=='farm')play('open');
+ panelName=name;if(name==='farm')applyTod(9);if(name==='friends'){HELPERS.forEach(function(h){if(st.level>=h.lvl)st.seenH[h.id]=true;});}updSell();updBadges();if(name!=='farm')play('open');
  document.querySelectorAll('#nav button').forEach(function(b){b.classList.toggle('on',b.dataset.t===name);});
  if(name==='farm'){panel.style.display='none';return;}
  panel.style.display='block';panel.scrollTop=0;renderPanel();}
@@ -988,11 +1101,11 @@ function animDecor(dt){
  if(st.decor.waterfall&&fallTex)fallTex.offset.y-=dt*0.7;}
 
 /* ---------- помощники: прыгают и забирают яйца ---------- */
-var helperT={monkey:0,frog:0,sloth:0,snake:0};
-var HOFF={monkey:{dx:0,dy:-3.4},frog:{dx:0,dy:-6.2},sloth:{dx:0,dy:-3.4},snake:{dx:-1.2,dy:-0.8}};
+var helperT={};
+var HOFF={butterfly:{dx:0,dy:-1.0},dragonfly:{dx:-1.0,dy:-0.4},frog:{dx:0,dy:-6.2},monkey:{dx:0,dy:-3.4},squirrel:{dx:0,dy:-3.0},chameleon:{dx:0,dy:0},lemur:{dx:0,dy:-3.2},sloth:{dx:0,dy:-3.4},snake:{dx:-1.2,dy:-0.8},bat:{dx:0,dy:-1.2}};
 function helperRun(h,dt){
  if(!helperOn(h.id)||total()>=cap())return;
- helperT[h.id]+=dt;if(helperT[h.id]<h.every||jungle.busy(h.id))return;
+ helperT[h.id]=(helperT[h.id]||0)+dt;if(helperT[h.id]<h.every||jungle.busy(h.id))return;
  var cand=[];
  objs.forEach(function(o,s){var idx=st.slots[s];if(idx<0||s>=st.nsl)return;var b=st.birds[idx];if(b.ready&&!b.reserved)cand.push(s);});
  if(!cand.length)return;
@@ -1006,7 +1119,7 @@ function helperRun(h,dt){
   if(b.ready&&st.slots[s]===idx&&s<st.nsl){var sp=toScreen(eggPos(objs[s]));collect(s,sp.x,sp.y,true,h.mul,h.ico+' ');}},{x:ep.x,y:ep.y,z:ep.z,color:EGGC[idx],r:cellW*0.11*ke*ESZ[idx]*1.3});}
 
 /* ---------- главный цикл ---------- */
-var last=performance.now(),saveT=0,mktT=0,hudSoon=false;
+var last=performance.now(),saveT=0,mktT=0,ordT=0,hudSoon=false;
 hud();applyTod(9);
 function loop(){
  var now=performance.now(),dt=Math.min((now-last)/1000,0.1);last=now;t+=dt;
@@ -1017,14 +1130,15 @@ function loop(){
   if(idx<0||s>=st.nsl)return;
   var b=st.birds[idx];
   b.food=Math.max(0,b.food-dt/360);b.water=Math.max(0,b.water-dt/300);
-  if(st.autoW&&b.water<0.5)b.water=1;
-  if(st.autoF&&b.food<0.3&&st.grain>0){st.grain--;b.food=1;hudSoon=true;}
+  if(st.autoW&&b.water<0.5){var cw=careCost(idx,'water');if(st.coins>=cw){st.coins-=cw;b.water=1;hudSoon=true;}}
+  if(st.autoF&&b.food<0.3){var cf2=careCost(idx,'food');if(st.coins>=cf2){st.coins-=cf2;b.food=1;hudSoon=true;}}
   if(needy(b))b.mood=Math.max(0,b.mood-dt/80);
   if(!b.ready){b.prog+=dt*careFactor(b)/(period(idx)/(1+0.6*b.mood)/spdm);if(b.prog>=1){b.prog=1;b.ready=true;}}
   if(visible){animBird(o,s,dt,b);animEgg(o,b,idx,s,dt);}
   barsM[s].style.width=(b.mood*100)+'%';barsF[s].style.width=(b.food*100)+'%';barsW[s].style.width=(b.water*100)+'%';if(visible)animCare(o,b,idx,dt);});
  if(hudSoon){hudSoon=false;hud();}
  mktT+=dt;if(mktT>30){mktT=0;mktTick();}
+ ordT+=dt;if(ordT>1){ordT=0;orderTick();if(panelName==='market'&&mtab==='orders')renderPanel();}
  if(visible)HELPERS.forEach(function(h){helperRun(h,dt);});
  if(visible){updParticles(dt);applyTod(dt);updRain(dt);jungle.update(t);animDecor(dt);renderer.render(scene,cam);}
  saveT+=dt;if(saveT>5){saveT=0;save();}
